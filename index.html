@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rolador de dados com X lados: d6, d8, d10, d12 e d20.">
+  <title>dX</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>dX</h1>
+    <nav aria-label="Principal">
+      <a href="#rolagem">Rolar</a>
+      <a href="#historico">Histórico</a>
+      <a href="#sobre">Sobre</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="rolagem" class="painel">
+      <h2>Escolha o dado e role</h2>
+
+      <form id="form-dados" novalidate>
+        <fieldset>
+          <legend>Tipo de dado</legend>
+          <div class="dados" id="dados">
+            <button type="button" class="dado ativo" data-lados="6" aria-pressed="true">d6</button>
+            <button type="button" class="dado" data-lados="8" aria-pressed="false">d8</button>
+            <button type="button" class="dado" data-lados="10" aria-pressed="false">d10</button>
+            <button type="button" class="dado" data-lados="12" aria-pressed="false">d12</button>
+            <button type="button" class="dado" data-lados="20" aria-pressed="false">d20</button>
+          </div>
+        </fieldset>
+
+        <div class="campos">
+          <div>
+            <label for="quantidade">Quantidade (1 a 100)</label>
+            <input type="number" id="quantidade" value="1" min="1" max="100" required>
+          </div>
+          <div>
+            <label for="modificador">Modificador (-99 a 99)</label>
+            <input type="number" id="modificador" value="0" min="-99" max="99" required>
+          </div>
+        </div>
+
+        <p id="erro" class="erro" role="alert"></p>
+
+        <button type="submit" class="rolar">Rolar dados</button>
+      </form>
+
+      <div class="resultado" aria-live="polite">
+        <p id="total" class="total">&ndash;</p>
+        <p id="detalhe" class="detalhe">Escolha um dado e clique em rolar.</p>
+      </div>
+    </section>
+
+    <section id="historico" class="painel">
+      <h2>Últimas rolagens</h2>
+      <ol id="lista-historico" class="historico">
+        <li class="vazio">Nenhuma rolagem ainda.</li>
+      </ol>
+      <button type="button" id="limpar" class="secundario">Limpar histórico</button>
+    </section>
+
+    <section id="sobre" class="painel">
+      <h2>Sobre</h2>
+      <p>Cada dado é nomeado pelo número de lados: um d20 sorteia valores de 1 a 20, um d6 sorteira valores de 1 a 6, e assim por diante. O modificador é somado ao total.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
